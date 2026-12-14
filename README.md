@@ -42,11 +42,11 @@ Do not replay setup migrations against a live database that already contains the
 
 Never commit Supabase service-role/secret keys, SMTP credentials, passwords, private exports, or `.env` files. Browser configuration must use only a publishable/anon key. Row Level Security and server-side Edge Functions must enforce privileged operations.
 
-## Backup boundaries and missing owner assets
+## Assets and backup boundaries
 
-The source archive does not contain live users, maps, posts, messages, uploaded screenshots/avatars, or Supabase Storage objects. Those must be exported separately for a complete recovery. See [`docs/RESTORE-BACKUP.md`](docs/RESTORE-BACKUP.md).
+The owner-supplied site images have since been uploaded to the repository, so they are no longer considered missing. One image previously described as the “top” image is the description graphic; it should be treated as description artwork, not as a bottom-of-page graphic.
 
-The archive notes three owner-supplied root images absent from the ZIP: `top.jpg`, `dc-community.png`, and `yt.png`. See [MISSING-OWNER-ASSETS.txt](MISSING-OWNER-ASSETS.txt). Do not substitute or redistribute third-party artwork without the relevant rights.
+The repository still does not contain live users, maps, posts, messages, uploaded community screenshots/avatars, or the full contents of Supabase Storage unless those data exports and objects are separately committed. Those must be backed up separately for a complete recovery. See [`docs/RESTORE-BACKUP.md`](docs/RESTORE-BACKUP.md). Do not publish third-party artwork without the relevant rights.
 
 ## Affiliation
 
