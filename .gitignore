@@ -1,0 +1,22 @@
+# Local secrets and operator-specific configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Build/dependency folders
+node_modules/
+dist/
+build/
+
+# Local database dumps and private exports
+*.dump
+*.sql.gz
+backup-private/

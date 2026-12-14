@@ -1,0 +1,1 @@
+Community website source archive. Map content was not populated in the archive. Some owner-provided root assets (top.jpg, dc-community.png, yt.png) were absent and must be backed up separately. This repository is not a backup of live Supabase data or Storage media.

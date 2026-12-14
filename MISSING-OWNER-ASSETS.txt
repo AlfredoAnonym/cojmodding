@@ -1,0 +1,10 @@
+OWNER-SUPPLIED ROOT IMAGES NOT PRESENT IN THE SOURCE ZIP
+
+The website source references these files at the domain root:
+  /top.jpg
+  /dc-community.png
+  /yt.png
+
+They were not present in the uploaded archive. They are intentionally not fabricated. Retrieve the originals from the site owner's Neocities file manager or another authorized backup and add them to the repository root. Confirm redistribution rights before publishing them in a public repository.
+
+Other live community content (database records and Supabase Storage objects) is also outside this source archive.
