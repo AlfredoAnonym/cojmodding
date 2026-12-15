@@ -258,3 +258,5 @@ jobs:
           git commit -m "Import updated CoJ Modding website source"
           git push origin HEAD:main
           echo "Imported commit: $(git rev-parse HEAD)"
+
+# Trigger the one-time import after the workflow definition is present on main.
