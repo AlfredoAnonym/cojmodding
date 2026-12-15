@@ -22,19 +22,21 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --disable-pip-version-check --quiet gdown
-          python -m gdown --fuzzy "https://drive.google.com/file/d/1YM3swJSJq4jzGODGNbwKN-hH3-ztIKfO/view?usp=sharing" -O "$RUNNER_TEMP/cojmodding-update.zip"
+          python -m gdown "1YM3swJSJq4jzGODGNbwKN-hH3-ztIKfO" -O "$RUNNER_TEMP/cojmodding-update.zip"
           python - <<'PY'
-          import os, zipfile
+          import os, zipfile, shutil
           from pathlib import PurePosixPath
           archive = os.path.join(os.environ["RUNNER_TEMP"], "cojmodding-update.zip")
           if not os.path.isfile(archive) or os.path.getsize(archive) < 1000:
               raise SystemExit("Google Drive download was empty or unexpectedly small.")
           destination = os.path.join(os.environ["RUNNER_TEMP"], "website-source")
+          os.makedirs(destination, exist_ok=True)
           with zipfile.ZipFile(archive) as z:
               bad = z.testzip()
               if bad:
                   raise SystemExit(f"Archive integrity check failed: {bad}")
-              names = [i.filename for i in z.infolist() if not i.is_dir()]
+              infos = [i for i in z.infolist() if not i.is_dir()]
+              names = [i.filename for i in infos]
               for name in names:
                   p = PurePosixPath(name)
                   if p.is_absolute() or ".." in p.parts:
@@ -42,11 +44,28 @@ jobs:
                   if p.parts and p.parts[0] == ".git":
                       raise SystemExit("Archive unexpectedly contains Git internals.")
               required = {"index.html", "js/app.js", "js/config.js", "css/style.css"}
-              missing = sorted(required.difference(names))
-              if missing:
-                  raise SystemExit("Archive is missing expected website files: " + ", ".join(missing))
-              z.extractall(destination)
-          print(f"Validated and extracted {len(names)} files.")
+              roots = set()
+              for name in names:
+                  parts = PurePosixPath(name).parts
+                  if PurePosixPath(name).name == "index.html":
+                      root = PurePosixPath(*parts[:-1]).as_posix()
+                      root = "" if root == "." else root
+                      if all((root + "/" if root else "") + path in names for path in required - {"index.html"}):
+                          roots.add(root)
+              if len(roots) != 1:
+                  raise SystemExit(f"Could not identify one unambiguous website root containing {sorted(required)}; candidates: {sorted(roots)}")
+              root = next(iter(roots))
+              prefix = root + "/" if root else ""
+              selected = [i for i in infos if i.filename.startswith(prefix)]
+              for info in selected:
+                  relative = info.filename[len(prefix):]
+                  if not relative:
+                      continue
+                  target = os.path.join(destination, *PurePosixPath(relative).parts)
+                  os.makedirs(os.path.dirname(target), exist_ok=True)
+                  with z.open(info) as src, open(target, "wb") as dst:
+                      shutil.copyfileobj(src, dst)
+          print(f"Validated and extracted {len(selected)} files from archive root {root or '(archive root)'}.")
           PY
 
       - name: Check credentials and copy website source
