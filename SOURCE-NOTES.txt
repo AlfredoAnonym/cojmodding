@@ -1,1 +1,10 @@
-Community website source archive. Map content was not populated in the archive. Some owner-provided root assets (top.jpg, dc-community.png, yt.png) were absent and must be backed up separately. This repository is not a backup of live Supabase data or Storage media.
+CoJ Modding website source import
+Imported: 2026-12-15
+Archive: owner-supplied neocities-cojmodding-updated.zip
+
+The frontend source, styles, configuration, route pages and supplied assets have been imported.
+js/config.js contains browser-side Supabase configuration and a publishable key only.
+No SQL migration files or Supabase Edge Function source were included in the archive.
+top.jpg is the description graphic.
+Known remaining UI issues: Custom Gamemodes count alignment and YouTube playlist embeds.
+Multilingual support is a future consideration and is not included.

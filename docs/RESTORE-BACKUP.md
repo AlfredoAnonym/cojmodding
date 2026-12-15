@@ -1,24 +1,18 @@
-# Full website backup and recovery
+# Restore and backup notes
 
-This repository preserves committed source files. It does not contain the live community database, Supabase Storage media, uploaded screenshots/avatars, or user accounts.
+This repository is a website source backup, not a complete backup of the live CoJ Modding service.
 
-## Offsite backup checklist
+## Restoring the frontend
 
-- Keep a Git clone or exported copy of this repository.
-- Export the full PostgreSQL database and retain the export separately.
-- Back up Supabase Storage buckets, including map screenshots, downloaded map files, avatars, and community images.
-- Back up Edge Function source and securely record server-side secret configuration. Store secret values in a password manager, never in this repository.
-- Record Auth Site URL/Redirect URLs and the Supabase project reference.
-- Keep the owner-supplied root images `top.jpg`, `dc-community.png`, and `yt.png` separately if you have rights to use them.
-- Test restoration in a separate Supabase project before relying on the backup.
+1. Restore the repository files.
+2. Confirm `js/config.js` points to the intended Supabase project and contains only the browser publishable key.
+3. Deploy the site files to the chosen static host.
+4. Test navigation, uploads, login, ratings, comments, messaging, reporting, and admin workflows against a non-production environment first.
 
-## Restore outline
+## Backend data that needs a separate backup
 
-1. Create a new Supabase project.
-2. Apply the schema and migrations in `docs/SUPABASE-SETUP.md`.
-3. Deploy the Edge Functions and configure their secrets.
-4. Restore the database export and Storage objects using the appropriate Supabase restore procedure.
-5. Reconfigure Auth URLs and the frontend project URL/key.
-6. Test sign-in, map downloads, messages, forum, contact, shoutbox, and moderation workflows.
+The supplied source archive does not include SQL migrations or Supabase Edge Function source. Database schema/data, Auth users, Storage objects, RLS policies, secrets, and deployed functions must be backed up separately from the Supabase project. Preserve those securely and never commit server secrets.
 
-Do not replay migrations against a database that already has them. Confirm database state before running SQL.
+## Artwork note
+
+`top.jpg` is the description graphic, not a bottom-of-page graphic.

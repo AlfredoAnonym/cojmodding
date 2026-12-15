@@ -1,53 +1,32 @@
-# CoJ Modding — Call of Juarez: Bound in Blood
+# CoJ Modding website source
 
-A static fan/community website recreation for **Call of Juarez: Bound in Blood**, built around a retro community-site presentation and a Supabase-backed application.
+This repository is the source-code backup for the CoJ Modding website. The latest owner-supplied website archive was imported on **15 December 2026**.
 
-This repository is intended to hold the website source, database schema/migrations, Supabase Edge Functions, visual assets, and deployment documentation. It is not a backup of the live database or uploaded community content.
+## Main source files
 
-## Project at a glance
+- `index.html`, static route entry pages, and `not_found.html`
+- `js/app.js` — application logic and Supabase client queries
+- `js/config.js` — browser-side Supabase project URL and publishable key
+- `css/style.css` and root `style.css` — site styles
+- `assets/` and root-level images — site artwork and interface graphics
+- `docs/` — project notes supplied with the website source and repository maintenance notes
 
-- Retro black, olive, and gold visual design with compact page layouts.
-- Community map catalogue, categories, ratings, comments, and download mirrors.
-- Member profiles, account registration and login, forum topics/replies, and moderation controls.
-- Private messages, contact form, announcements, tutorials, tools, add-ons, and shoutbox.
-- Supabase Auth/Postgres/Storage integration, Row Level Security policies, triggers, and Edge Functions.
+The Supabase key in `js/config.js` is a browser publishable key. Never put a Supabase service-role key, database password, or other server secret in frontend files or this public repository.
 
-## Source locations
+## Latest update
 
-| Path | Purpose |
-| --- | --- |
-| `index.html` | Static application entry point |
-| `css/` | Global visual styling |
-| `js/app.js` | Browser-side routing, rendering, and application behaviour |
-| `js/config.js` | Deployment-specific Supabase URL and publishable-key placeholders |
-| `assets/` | Navigation and interface images |
-| `maps/`, `profile/`, `forum/`, etc. | Static route entry points |
-| `sql/schema.sql` | Initial database schema |
-| `sql/patches/` | Ordered schema and feature migrations |
-| `supabase/functions/` | Server-side Edge Functions |
-| `docs/` | Architecture, setup, deployment, testing, and recovery guides |
+The December 2026 source update includes the homepage star-rating correction, announcement link rendering, admin-panel changes, map-upload and single-player upload-flow fixes, profile badges, category styling, removal of unintended refreshes, ratings and comments for tools/add-ons, account deletion, admin-managed user creation, private messages, user/map reporting, video embeds, and homepage forum-thread loading.
 
-## First-time setup
+## Known remaining issues
 
-1. Create a Supabase project.
-2. Follow [`docs/SUPABASE-SETUP.md`](docs/SUPABASE-SETUP.md) and apply schema/migrations in order **only to a new database**.
-3. Configure your deployment copy of `js/config.js` with your own project URL and browser-safe publishable key.
-4. Deploy the Edge Functions and configure server-side secrets.
-5. Serve the repository root as the static document root. See [`docs/NEOCITIES-DEPLOY.md`](docs/NEOCITIES-DEPLOY.md) or [`docs/SELF-HOSTING.md`](docs/SELF-HOSTING.md).
-6. Set Supabase Auth Site URL and Redirect URLs to match the deployed domain.
+- The item count is still misaligned in the **Custom Gamemodes** category.
+- YouTube playlist embeds still do not display correctly.
+- Multilingual support is a future idea only; it is not implemented in this update.
 
-Do not replay setup migrations against a live database that already contains these changes. Verify its migration state first.
+The image `top.jpg` is the **description graphic**, not a graphic intended for the bottom of the page.
 
-## Security
+## Supabase and deployment notes
 
-Never commit Supabase service-role/secret keys, SMTP credentials, passwords, private exports, or `.env` files. Browser configuration must use only a publishable/anon key. Row Level Security and server-side Edge Functions must enforce privileged operations.
+The website uses Supabase for authentication, database queries, and media storage. This archive contains the frontend configuration and client code, but **does not contain SQL migration files or Supabase Edge Function source**. The live database, Auth users, Storage objects, secrets, and Edge Functions are not backed up by committing this website source.
 
-## Assets and backup boundaries
-
-The owner-supplied site images have since been uploaded to the repository, so they are no longer considered missing. One image previously described as the “top” image is the description graphic; it should be treated as description artwork, not as a bottom-of-page graphic.
-
-The repository still does not contain live users, maps, posts, messages, uploaded community screenshots/avatars, or the full contents of Supabase Storage unless those data exports and objects are separately committed. Those must be backed up separately for a complete recovery. See [`docs/RESTORE-BACKUP.md`](docs/RESTORE-BACKUP.md). Do not publish third-party artwork without the relevant rights.
-
-## Affiliation
-
-This is an independently operated fan/community project and is not affiliated with or endorsed by Techland or Ubisoft. Game names and related assets remain the property of their respective owners. Publish only assets you have permission to use.
+See [Supabase setup](docs/SUPABASE-SETUP.md), [project overview](docs/PROJECT-OVERVIEW.md), and [restore notes](docs/RESTORE-BACKUP.md) before attempting to reproduce or deploy the service. Do not reset or modify the live database based only on this repository.

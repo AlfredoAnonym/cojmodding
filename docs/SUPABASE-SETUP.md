@@ -1,29 +1,15 @@
-# Supabase setup
+# Supabase setup and recovery boundary
 
-This guide is for a fresh Supabase project. If the site is already deployed, do not replay schema or migrations just because they are in the repository.
+The website frontend connects to Supabase using the URL and publishable key in `js/config.js`. A publishable key is designed for browser use; it does not grant the privileges of a service-role key.
 
-## SQL setup order
+## What this repository contains
 
-Run in Supabase SQL Editor in this order:
+The latest source archive includes frontend Supabase queries and client configuration. The owner reports that Supabase queries were updated and that a map-upload Edge Function issue was fixed in the live project.
 
-1. `sql/schema.sql`
-2. `sql/patches/2026-username-login-and-developers-choice.sql`
-3. `sql/patches/2026-map-mode-categories.sql`
-4. `sql/patches/2026-private-messages-contact-videos.sql`
-5. `sql/patches/2026-final-community-expansion.sql`
-6. `sql/patches/2026-profile-reports-shoutbox-fix.sql`
-7. `sql/patches/2026-stability-forum-and-shoutbox-preference.sql`
+## What is not included
 
-Do not run this sequence against a live database that already has these changes. Check migration state and take a backup first.
+The archive does not contain SQL migration files or Supabase Edge Function source. In particular, do not assume that the repository contains the definitions of every table, RPC, RLS policy, Storage bucket, or deployed function referenced by the frontend. The live Auth user list, database contents, Storage objects, and secrets are also outside this source backup.
 
-## Browser configuration
+To make a reproducible backend backup, export the schema and required migrations from the Supabase project, separately back up Storage and Auth as appropriate, and download the deployed Edge Function source/configuration. Keep service-role keys and database credentials in a secure secrets manager, never in this repository.
 
-Set the project URL and browser-safe publishable/anon key in a deployment copy of `js/config.js`. Do not put a service-role key or other secret in browser code.
-
-## Auth and administrator
-
-Set the Supabase Auth Site URL to the deployed domain and add required callback paths to Redirect URLs. Register the first user through the site, verify the profile was created, then promote the intended administrator using the privileged SQL/admin workflow in your own project. Never expose service-role credentials in the browser.
-
-## Edge Functions
-
-Deploy `username-login` and `admin-user-management` from `supabase/functions/` using the Supabase CLI. Configure their required secrets in the project’s server-side function environment.
+Do not run destructive migrations or reset the live database based only on this repository.
